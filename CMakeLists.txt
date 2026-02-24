@@ -21,6 +21,6 @@ set_target_properties(
     RUNTIME_OUTPUT_DIRECTORY ${PROJECT_OUTPUT_DIRECTORY}
 )
 
-target_include_directories(${PROGRAM_NAME} PRIVATE ${PROJECT_INCLUDE_DIRECTORY})
+target_include_directories(${PROGRAM_NAME} PRIVATE ${PROJECT_INCLUDE_FILES_DIR})
 
 target_compile_features(${PROGRAM_NAME} PUBLIC ${PROJECT_CXX_STANDARD})
