@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
-project(CarStats LANGUAGES CXX)
-set(PROJECT_CXX_STANDARD cxx_std_17)
+project(VehicleStats LANGUAGES CXX)
+set(PROJECT_CXX_STANDARD cxx_std_20)
 set(PROJECT_INCLUDE_FILES_DIR "${PROJECT_SOURCE_DIR}/include")
 set(PROJECT_SOURCE_FILES_DIR "${PROJECT_SOURCE_DIR}/src")
 set(PROJECT_OUTPUT_DIRECTORY "${PROJECT_SOURCE_DIR}/bin")
@@ -21,6 +21,6 @@ set_target_properties(
     RUNTIME_OUTPUT_DIRECTORY ${PROJECT_OUTPUT_DIRECTORY}
 )
 
-target_include_directories(${PROGRAM_NAME} PRIVATE ${PROJECT_INCLUDE_DIRECTORY})
+target_include_directories(${PROGRAM_NAME} PRIVATE ${PROJECT_INCLUDE_FILES_DIR})
 
 target_compile_features(${PROGRAM_NAME} PUBLIC ${PROJECT_CXX_STANDARD})
