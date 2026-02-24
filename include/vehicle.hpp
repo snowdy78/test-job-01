@@ -20,21 +20,42 @@ namespace vhs
 		using properties_const_iterator	  = properties_type::const_iterator;
 		using properties_reverse_iterator = properties_type::reverse_iterator;
 		using properties_value_type		  = properties_type::value_type;
+		/**
+		 * @brief характеристика транспорта
+		 *
+		 * @tparam T тип значения характеристики
+		 * @tparam UnitType единица измерения характеристики (по умолчанию - none)
+		 */
 		template<class T, unit_types::unit_type UnitType = unit_types::none>
 		class property_type
 		{
-			constexpr static string_type m_unit_type{ UnitType };
-
 		public:
+			/**
+			 * @brief название характеристики
+			 */
 			string_type first;
+			/**
+			 * @brief значение характеристики
+			 */
 			T second;
+			/**
+			 * @brief Construct a new property type object
+			 *
+			 * @param name название характеристики
+			 * @param value значение характеристики
+			 */
 			property_type(string_type const &name, const T &value)
 				: first(name),
 				  second(value)
 			{}
-			string_type unit_type() const
+			/**
+			 * @brief возвращает единицу измерения
+			 *
+			 * @return string_type
+			 */
+			static unit_types::unit_type unit_type()
 			{
-				return m_unit_type;
+				return UnitType;
 			}
 		};
 
