@@ -81,6 +81,13 @@ namespace vhs
 		}
 
 	private:
+		/**
+		 * @brief проверяет может ли из значения получиться строка
+		 *
+		 * @tparam T
+		 * @param value
+		 * @return string_type
+		 */
 		template<class T>
 		static string_type prepare_value(const T &value)
 		{
