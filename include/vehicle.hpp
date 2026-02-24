@@ -2,7 +2,7 @@
 #include "vehiclestatsfwd.hpp"
 
 
-namespace vehiclestats
+namespace vhs
 {
 	/**
 	 * @brief абстрактный класс транспортного средства
@@ -194,4 +194,4 @@ namespace vehiclestats
 	};
 
 	inline vehicle::~vehicle() = default;
-} // namespace vehiclestats
+} // namespace vhs

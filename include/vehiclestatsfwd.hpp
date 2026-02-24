@@ -1,6 +1,9 @@
 #include <string>
 
-namespace vehiclestats
+/**
+ * @brief пространство имен vhs (сокращенно VehicleStats)
+ */
+namespace vhs
 {
 	using string_type = std::wstring; // для русского текста
 	class vehicle_property;
@@ -9,6 +12,4 @@ namespace vehiclestats
 	class bus;
 	class motorcycle;
 	class scooter;
-} // namespace vehiclestats
-
-namespace vhs = vehiclestats;
+} // namespace vhs
