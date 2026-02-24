@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(CarStats LANGUAGES CXX)
+project(VehicleStats LANGUAGES CXX)
 set(PROJECT_CXX_STANDARD cxx_std_17)
 set(PROJECT_INCLUDE_FILES_DIR "${PROJECT_SOURCE_DIR}/include")
 set(PROJECT_SOURCE_FILES_DIR "${PROJECT_SOURCE_DIR}/src")
