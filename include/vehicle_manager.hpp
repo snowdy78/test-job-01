@@ -48,7 +48,7 @@ namespace vhs
 		 */
 		vehicle_pointer create(key_type id) const
 		{
-			return m_factories[id]->create();
+			return m_factories.at(id)->create();
 		}
 
 		auto begin() const
