@@ -1,5 +1,5 @@
 #pragma once
-#include "vehiclestatsfwd.hpp"
+#include "vhsfwd.hpp"
 
 namespace vhs
 {
