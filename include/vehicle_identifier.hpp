@@ -17,7 +17,7 @@ namespace vhs
 		 *
 		 * @return size_t
 		 */
-		const size_t &get() const
+		size_t get() const
 		{
 			return counter;
 		}
@@ -36,11 +36,12 @@ namespace vhs
 	 */
 	class vehicle_identifier
 	{
+		inline static identifier identifier;
+
 	protected:
 		template<class Fac>
-		static const size_t &identify()
+		static size_t identify()
 		{
-			static identifier identifier;
 			size_t id = identifier.get();
 			identifier.update();
 			return vehicle_manager::instance().push_back(id, std::make_unique<Fac>());

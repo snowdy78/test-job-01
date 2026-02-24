@@ -68,7 +68,7 @@ namespace vhs
 		 * @param factory
 		 * @return key_type
 		 */
-		const key_type &push_back(const key_type &vehicle_id, value_type &&factory)
+		key_type push_back(key_type vehicle_id, value_type &&factory)
 		{
 			m_factories.push_back(std::move(factory));
 			return vehicle_id;
