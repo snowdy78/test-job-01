@@ -1,7 +1,8 @@
+#pragma once
 #include <utility>
 #include <vector>
+#include "unit_types.hpp"
 #include "vehiclestatsfwd.hpp"
-
 
 namespace vhs
 {
@@ -19,8 +20,23 @@ namespace vhs
 		using properties_const_iterator	  = properties_type::const_iterator;
 		using properties_reverse_iterator = properties_type::reverse_iterator;
 		using properties_value_type		  = properties_type::value_type;
-		template<class T>
-		using property_type = std::pair<string_type, T>;
+		template<class T, unit_types::unit_type UnitType = unit_types::none>
+		class property_type
+		{
+			constexpr static string_type m_unit_type{ UnitType };
+
+		public:
+			string_type first;
+			T second;
+			property_type(string_type const &name, const T &value)
+				: first(name),
+				  second(value)
+			{}
+			string_type unit_type() const
+			{
+				return m_unit_type;
+			}
+		};
 
 	private:
 		/**
@@ -30,12 +46,12 @@ namespace vhs
 		/**
 		 * @brief максимальная скорость транспорта
 		 */
-		property_type<float> m_max_speed{ L"Максимальная скорость", 0 };
+		property_type<float, unit_types::km_h> m_max_speed{ L"Максимальная скорость", 0 };
 		/**
 		 * @brief количество колес транспорта
 		 * вероятно тип значения должен быть int8_t ?? (в угоду программной логики пусть будет количественный тип)
 		 */
-		property_type<size_t> m_wheel_count{ L"Количество колес", 0 };
+		property_type<size_t, unit_types::pcs> m_wheel_count{ L"Количество колес", 0 };
 		/**
 		 * @brief таблица характеристик транспорта
 		 */
@@ -116,8 +132,8 @@ namespace vhs
 		 * @param property_name - название характеристики
 		 * @param value - значение характеристики
 		 */
-		template<class T>
-		void add_property(const string_type &property_name, const T &value)
+		template<class T, class UnitType>
+		void add_property(const string_type &property_name, const T &value, const UnitType &unit_type)
 		{
 			if constexpr (std::is_same_v<T, string_type>)
 			{
@@ -125,7 +141,7 @@ namespace vhs
 			}
 			else
 			{
-				m_properties.push_back({ property_name, std::to_wstring(value) });
+				m_properties.push_back({ property_name, std::to_wstring(value) + value.unit_type() });
 			}
 		}
 		/**
@@ -134,16 +150,16 @@ namespace vhs
 		 * @tparam T - тип значения характеристики
 		 * @param value - пара (std::pair): значение и название характеристики
 		 */
-		template<class T>
-		void add_property(const property_type<T> &value)
+		template<class T, unit_types::unit_type UnitType>
+		void add_property(const property_type<T, UnitType> &value)
 		{
 			if constexpr (std::is_same_v<T, string_type>)
 			{
-				m_properties.push_back(value);
+				m_properties.push_back({ value.first, value.second });
 			}
 			else
 			{
-				m_properties.push_back({ value.first, std::to_wstring(value.second) });
+				m_properties.push_back({ value.first, std::to_wstring(value.second) + L" " + value.unit_type() });
 			}
 		}
 		/**
