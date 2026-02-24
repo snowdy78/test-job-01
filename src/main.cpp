@@ -16,7 +16,10 @@ int main(int argc, char *argv[])
 	for (auto &vehicle_factory: vhs::vehicle_manager::instance())
 	{
 		auto vehicle = vehicle_factory->create();
+<<<<<<< HEAD
 		// решил получать наименование транспорта просто из самого объекта
+=======
+>>>>>>> 22abe8cc0180c91a7ce063d9543de6f97d77d29e
 		std::wcout << vehicle_factory->vehicle_id() << " - " << vehicle->get_property(0).value() << std::endl;
 	}
 	for (int v_id = 1; v_id < argc; v_id++)
