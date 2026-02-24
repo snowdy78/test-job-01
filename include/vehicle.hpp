@@ -1,4 +1,5 @@
-#include <map>
+#include <utility>
+#include <vector>
 #include "vehiclestatsfwd.hpp"
 
 
@@ -11,15 +12,15 @@ namespace vhs
 	{
 	public:
 		using string_type				  = vhs::string_type;
-		using properties_type			  = std::map<string_type, string_type>;
+		using properties_key_type		  = string_type;
+		using properties_mapped_type	  = string_type;
+		using properties_type			  = std::vector<std::pair<properties_key_type, properties_mapped_type>>;
 		using properties_iterator		  = properties_type::iterator;
 		using properties_const_iterator	  = properties_type::const_iterator;
 		using properties_reverse_iterator = properties_type::reverse_iterator;
 		using properties_value_type		  = properties_type::value_type;
-		using properties_key_type		  = properties_type::key_type;
-		using properties_mapped_type	  = properties_type::mapped_type;
 		template<class T>
-		using property_type = std::pair<const string_type, T>;
+		using property_type = std::pair<string_type, T>;
 
 	private:
 		/**
@@ -61,7 +62,8 @@ namespace vhs
 			add_property(m_wheel_count);
 		}
 		/**
-		 * @brief Destroy the vehicle object
+		 * @brief
+		 *
 		 */
 		virtual ~vehicle() = 0;
 
@@ -99,9 +101,9 @@ namespace vhs
 		string_type stats() const
 		{
 			string_type stats;
-			for (auto &pair: m_properties)
+			for (auto &property: m_properties)
 			{
-				stats += pair.first + L": " + pair.second + L"\n";
+				stats += property.first + L": " + property.second + L"\n";
 			}
 			return stats;
 		}
@@ -119,11 +121,11 @@ namespace vhs
 		{
 			if constexpr (std::is_same_v<T, string_type>)
 			{
-				m_properties[property_name] = value;
+				m_properties.push_back({ property_name, value });
 			}
 			else
 			{
-				m_properties[property_name] = std::to_wstring(value);
+				m_properties.push_back({ property_name, std::to_wstring(value) });
 			}
 		}
 		/**
@@ -137,11 +139,11 @@ namespace vhs
 		{
 			if constexpr (std::is_same_v<T, string_type>)
 			{
-				m_properties.insert(value);
+				m_properties.push_back(value);
 			}
 			else
 			{
-				m_properties[value.first] = std::to_wstring(value.second);
+				m_properties.push_back({ value.first, std::to_wstring(value.second) });
 			}
 		}
 		/**
@@ -151,7 +153,7 @@ namespace vhs
 		 */
 		void add_property(properties_value_type &&value)
 		{
-			m_properties.insert(std::move(value));
+			m_properties.push_back(std::move(value));
 		}
 		/**
 		 * @brief вставляет характеристику в указанное место таблицы характеристик транспорта
@@ -172,15 +174,6 @@ namespace vhs
 		void insert_property(properties_const_iterator pos, properties_value_type &&value)
 		{
 			m_properties.insert(pos, std::move(value));
-		}
-		/**
-		 * @brief удаляет характеристику из таблицы
-		 *
-		 * @param property_name - название характеристики
-		 */
-		void remove_property(const string_type &property_name)
-		{
-			m_properties.erase(property_name);
 		}
 		/**
 		 * @brief удаляет характеристику из таблицы
