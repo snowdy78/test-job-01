@@ -7,7 +7,7 @@ namespace vhs
 	/**
 	 * @brief класс, управляющий генерацией уникальных id (в рамках данной реализации)
 	 */
-	class identifier
+	class identifier_type
 	{
 		size_t counter = 0;
 
@@ -36,7 +36,7 @@ namespace vhs
 	 */
 	class vehicle_identifier
 	{
-		inline static identifier identifier;
+		inline static identifier_type identifier;
 
 	protected:
 		template<class Fac>

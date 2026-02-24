@@ -10,7 +10,7 @@ namespace vhs
 	using char_type	  = wchar_t;
 	class vehicle_property;
 	class vehicle_factory;
-	class identifier;
+	class identifier_type;
 	class vehicle_identifier;
 	class vehicle_manager;
 	class abstract_vehicle;
