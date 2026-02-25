@@ -96,10 +96,15 @@ namespace vhs
 			{
 				return value;
 			}
-			else
+			else if constexpr (std::is_same_v<string_type, std::wstring>)
 			{
 				return std::to_wstring(value);
 			}
+			else
+			{
+				return std::to_string(value);
+			}
+
 		}
 	};
 } // namespace vhs
