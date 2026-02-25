@@ -13,7 +13,7 @@ namespace vhs
 
 	public:
 		template<class T>
-		vehicle_property(const string_type &name, const T &value, const string_type &unit_type = L"")
+		vehicle_property(const string_type &name, const T &value, const string_type &unit_type = {})
 			: m_name(name),
 			  m_unit_type(unit_type)
 		{
@@ -77,7 +77,7 @@ namespace vhs
 		 */
 		string_type to_string() const
 		{
-			return m_name + L": " + m_value + L" " + m_unit_type;
+			return m_name + ": " + m_value + " " + m_unit_type;
 		}
 
 	private:
@@ -96,10 +96,15 @@ namespace vhs
 			{
 				return value;
 			}
-			else
+			else if constexpr (std::is_same_v<string_type, std::wstring>)
 			{
 				return std::to_wstring(value);
 			}
+			else
+			{
+				return std::to_string(value);
+			}
+
 		}
 	};
 } // namespace vhs

@@ -10,19 +10,19 @@ int main(int argc, char *argv[])
 	{
 		auto vehicle = vehicle_factory->create();
 		// решил получать наименование транспорта просто из самого объекта
-		std::wcout << vehicle_factory->vehicle_id() << " - " << vehicle->get_property(0).value() << std::endl;
+		std::cout << vehicle_factory->vehicle_id() << " - " << vehicle->get_property(0).value() << std::endl;
 	}
 	for (int v_id = 1; v_id < argc; v_id++)
 	{
-		std::wcout << std::endl;
+		std::cout << std::endl;
 		try
 		{
 			auto vehicle = vhs::vehicle_manager::instance().create(std::stoi(argv[v_id]));
-			std::wcout << vehicle->stats() << std::endl;
+			std::cout << vehicle->stats() << std::endl;
 		}
 		catch (std::out_of_range &e)
 		{
-			std::wcerr << L"НЕИЗВЕСТНЫЙ ТИП ТРАНСПОРТА" << std::endl;
+			std::cerr << "НЕИЗВЕСТНЫЙ ТИП ТРАНСПОРТА" << std::endl;
 		}
 	}
 	return 0;

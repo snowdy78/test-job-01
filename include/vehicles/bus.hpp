@@ -11,9 +11,9 @@ namespace vhs
 	public:
 		inline static size_t id = identify<bus_factory>();
 		bus()
-			: abstract_vehicle(100, 6, L"Автобус")
+			: abstract_vehicle(100, 6, "Автобус")
 		{
-			m_properties.push_back({ L"Количество мест", 20 });
+			m_properties.push_back({ "Количество мест", 20 });
 		}
 	};
 	class bus_factory : public vehicle_factory

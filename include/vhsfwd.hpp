@@ -6,8 +6,8 @@
  */
 namespace vhs
 {
-	using string_type = std::wstring; // wide string для русского текста
-	using char_type	  = wchar_t;
+	using string_type = std::string; // wide string для русского текста
+	using char_type	  = char;
 	class vehicle_property;
 	class vehicle_factory;
 	class identifier_type;

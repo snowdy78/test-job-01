@@ -12,7 +12,7 @@ namespace vhs
 	public:
 		inline static size_t id = identify<scooter_factory>();
 		scooter()
-			: abstract_vehicle(100, 2, L"Самокат")
+			: abstract_vehicle(100, 2, "Самокат")
 		{}
 	};
 
