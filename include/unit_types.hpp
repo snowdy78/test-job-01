@@ -9,9 +9,9 @@ namespace vhs
 	 */
 	namespace unit_types
 	{
-		using unit_type			   = wchar_t const *;
-		constexpr char_type none[] = L"";
-		constexpr char_type km_h[] = L"км/ч";
-		constexpr char_type pcs[]  = L"шт.";
+		using unit_type			   = char_type const *;
+		constexpr char_type none[] = {};
+		constexpr char_type km_h[] = "км/ч";
+		constexpr char_type pcs[]  = "шт.";
 	} // namespace unit_types
 } // namespace vhs

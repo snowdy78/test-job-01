@@ -12,9 +12,9 @@ namespace vhs
 	public:
 		inline static size_t id = identify<motorcycle_factory>();
 		motorcycle()
-			: abstract_vehicle(100, 2, L"Мотоцикл")
+			: abstract_vehicle(100, 2, "Мотоцикл")
 		{
-			m_properties.push_back({ L"Максимальное количество пассажиров", 1 });
+			m_properties.push_back({ "Максимальное количество пассажиров", 1 });
 		}
 	};
 

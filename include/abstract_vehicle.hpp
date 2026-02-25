@@ -34,13 +34,13 @@ namespace vhs
 		 * @param vehicle_type_name название типа транспорта (мотоцикл, автобус)
 		 */
 		abstract_vehicle(
-			int max_speed = 0, size_t wheel_count = 0, const string_type &vehicle_name = L"Неизвестный тип транспорта"
+			int max_speed = 0, size_t wheel_count = 0, const string_type &vehicle_name = "Неизвестный тип транспорта"
 		)
 		{
 			m_properties = {
-				{ L"Наименование транспорта", vehicle_name },
-				{ L"Максимальная скорость", max_speed, unit_types::km_h },
-				{ L"Количество колес", wheel_count, unit_types::pcs },
+				{ "Наименование транспорта", vehicle_name },
+				{ "Максимальная скорость", max_speed, unit_types::km_h },
+				{ "Количество колес", wheel_count, unit_types::pcs },
 			};
 		}
 		/**
@@ -60,7 +60,7 @@ namespace vhs
 			string_type stats;
 			for (auto &property: m_properties)
 			{
-				stats += property.to_string() + L"\n";
+				stats += property.to_string() + "\n";
 			}
 			return stats;
 		}
